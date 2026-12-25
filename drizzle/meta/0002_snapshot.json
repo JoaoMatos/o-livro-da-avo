@@ -1,0 +1,44 @@
+{
+  "id": "5b574003-0e61-4aaa-a3af-056e84a156b1",
+  "prevId": "ffe5f050-0d66-487b-a938-175b8f3bceed",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.translation_days": {
+      "name": "translation_days",
+      "schema": "",
+      "columns": {
+        "day": {
+          "name": "day",
+          "type": "date",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "count": {
+          "name": "count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

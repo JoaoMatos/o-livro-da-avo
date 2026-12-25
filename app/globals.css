@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+/* State variants used by the components in components/ui. */
+@custom-variant data-checked {
+  &:where([data-state="checked"]),
+  &:where([data-checked]:not([data-checked="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-unchecked {
+  &:where([data-state="unchecked"]),
+  &:where([data-unchecked]:not([data-unchecked="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-disabled {
+  &:where([data-disabled="true"]),
+  &:where([data-disabled]:not([data-disabled="false"])) {
+    @slot;
+  }
+}
+
+/* A phone lying on its side: wide, and too low to stack things. */
+@custom-variant sideways (@media (orientation: landscape) and (max-height: 600px));
+
+@theme inline {
+  --font-sans: var(--font-reading), system-ui, sans-serif;
+  --color-deep: var(--deep);
+  --color-highlight: var(--highlight);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+/*
+ * Always light: dark letters on a light page are the easiest to read, and
+ * the app should look the same every time it opens. The blue is the one of
+ * Lisbon's tiles; the yellow, of its trams, only ever means "text found".
+ */
+:root {
+  color-scheme: light;
+  --radius: 0.625rem;
+  --background: oklch(0.99 0.003 255);
+  --foreground: oklch(0.2 0.035 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.035 260);
+  --primary: oklch(0.43 0.15 259);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.95 0.015 255);
+  --secondary-foreground: oklch(0.2 0.035 260);
+  --muted: oklch(0.95 0.015 255);
+  --muted-foreground: oklch(0.42 0.03 260);
+  --accent: oklch(0.95 0.015 255);
+  --accent-foreground: oklch(0.2 0.035 260);
+  --destructive: oklch(0.5 0.22 27);
+  --border: oklch(0.88 0.02 255);
+  --input: oklch(0.6 0.03 255);
+  --ring: oklch(0.43 0.15 259);
+  --deep: #12305f;
+  --highlight: oklch(0.87 0.17 91);
+}
+
+/* Keep clear of the notch and of the bar at the bottom of the screen. */
+@utility pt-safe {
+  padding-top: max(1.25rem, env(safe-area-inset-top));
+}
+
+@utility pb-safe {
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
+
+@layer components {
+  /*
+   * The shadow darkens everything around the frame. The corners and the
+   * outline are drawn on that dark part, because on the page itself, which
+   * is usually white, nobody would see them.
+   */
+  .reading-frame {
+    box-shadow: 0 0 0 100vmax rgb(18 48 95 / 0.7);
+    outline: 8px solid transparent;
+    transition: outline-color 200ms;
+  }
+  .reading-frame[data-found="true"] {
+    outline-color: var(--highlight);
+  }
+  .reading-frame-corner {
+    position: absolute;
+    width: 4rem;
+    height: 4rem;
+    border-color: white;
+  }
+  .reading-frame[data-found="true"] .reading-frame-corner {
+    border-color: var(--highlight);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "notFound": {
+    "title": "Esta página não existe",
+    "description": "Feche a app e abra-a outra vez no ícone do telemóvel."
+  },
+  "error": {
+    "title": "Algo correu mal",
+    "description": "Espere um momento e tente outra vez.",
+    "retry": "Tentar outra vez"
+  }
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#12305f" />
+    <title>O Meu Livro</title>
+    <style>
+      body {
+        box-sizing: border-box;
+        min-height: 100dvh;
+        margin: 0;
+        padding: 2rem 1.5rem max(1.25rem, env(safe-area-inset-bottom));
+        display: flex;
+        flex-direction: column;
+        font-family: system-ui, sans-serif;
+        color: #0c1a33;
+        background: #fbfcfe;
+      }
+      main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      h1 {
+        margin: 0;
+        font-size: 2.25rem;
+        line-height: 1.25;
+      }
+      p {
+        margin: 1rem 0 0;
+        font-size: 1.5rem;
+        line-height: 1.5;
+      }
+      button {
+        min-height: 5rem;
+        border: 0;
+        border-radius: 1rem;
+        font: bold 1.75rem system-ui, sans-serif;
+        color: white;
+        background: #124a9c;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Sem internet</h1>
+      <p>Veja se o telemóvel está ligado à internet e tente outra vez.</p>
+    </main>
+    <button type="button" onclick="location.reload()">Tentar outra vez</button>
+  </body>
+</html>

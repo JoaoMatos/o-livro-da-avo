@@ -1,0 +1,48 @@
+{
+  "appName": "O Meu Livro",
+  "appDescription": "Aponte para o texto do livro e leia-o em português.",
+  "opening": "A abrir…",
+  "camera": {
+    "label": "Câmara",
+    "searching": "Aponte para o texto do livro",
+    "holding": "Já vejo o texto. Segure firme.",
+    "retry": "Não consegui ler. Aproxime um pouco mais do texto.",
+    "readNow": "Ler agora",
+    "readNowHint": "Só se o telemóvel não ler sozinho."
+  },
+  "translating": {
+    "title": "A traduzir…",
+    "description": "Já pode baixar o telemóvel."
+  },
+  "result": {
+    "label": "O texto em português",
+    "another": "Ler outro texto"
+  },
+  "problems": {
+    "retry": "Tentar outra vez",
+    "offline": {
+      "title": "Sem internet",
+      "description": "Veja se o telemóvel está ligado à internet e tente outra vez."
+    },
+    "failed": {
+      "title": "Não deu para traduzir",
+      "description": "Espere um momento e tente outra vez."
+    },
+    "daily_limit": {
+      "title": "Hoje já leu muitos textos",
+      "description": "Amanhã pode continuar a ler."
+    },
+    "wrong_link": {
+      "title": "Falta o seu link",
+      "description": "Abra a app no ícone do telemóvel ou no link que lhe enviaram."
+    },
+    "denied": {
+      "title": "É preciso usar a câmara",
+      "description": "Toque no botão azul e depois em «Permitir»."
+    },
+    "missing": {
+      "title": "A câmara não abriu",
+      "description": "Feche as outras apps e tente outra vez."
+    }
+  }
+}
