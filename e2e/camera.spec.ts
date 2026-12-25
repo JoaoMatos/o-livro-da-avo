@@ -12,7 +12,7 @@ test("with no text in view nothing is sent, and a button is offered after a whil
   await page.goto(PERSONAL_LINK);
   await expect(page.getByText("Aponte para o texto do livro")).toBeVisible();
   await expect(page.getByRole("button", { name: "Ler agora" })).toBeVisible({ timeout: 8_000 });
-  await expect(page.getByText("Só se o telemóvel não ler sozinho.")).toBeInViewport({ ratio: 1 });
+  await expect(page.getByText("Se nada acontecer, toque no botão.")).toBeInViewport({ ratio: 1 });
   expect(sent).toBe(0);
 });
 
@@ -44,11 +44,15 @@ test("uses the whole screen of an iPhone, and nothing moves when the button appe
   // No empty block under the instruction while there is no button.
   expect(screen.height - (text.y + text.height)).toBeLessThan(40);
 
-  const hint = page.getByText("Só se o telemóvel não ler sozinho.");
+  const hint = page.getByText("Se nada acontecer, toque no botão.");
   await expect(hint).toBeInViewport({ ratio: 1, timeout: 8_000 });
   expect(await frame.boundingBox()).toEqual(framed);
   const button = await page.getByRole("button", { name: "Ler agora" }).boundingBox();
-  expect(button?.y).toBeGreaterThan(framed.y + framed.height);
+  const hinted = await hint.boundingBox();
+  if (button === null || hinted === null) throw new Error("The button is not visible");
+  expect(hinted.y).toBeGreaterThan(framed.y + framed.height);
+  // First what to do, then the button, the last thing on the screen.
+  expect(button.y).toBeGreaterThan(hinted.y + hinted.height);
 });
 
 /** Count how many times the camera is opened: each one can be a question on the screen. */

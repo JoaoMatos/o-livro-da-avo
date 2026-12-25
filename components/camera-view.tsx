@@ -180,6 +180,7 @@ export function CameraView({ messages, scanning, retry, onPhoto, onProblem }: Ca
 
   const { camera, translating, opening } = messages;
   const found = holding || !scanning;
+  const buttonShown = scanning && ready && (offerButton || retry);
   const instruction = !ready ? opening : holding ? camera.holding : retry ? camera.retry : camera.searching;
 
   return (
@@ -212,7 +213,10 @@ export function CameraView({ messages, scanning, retry, onPhoto, onProblem }: Ca
       <div className="absolute inset-x-0 bottom-0 flex flex-col gap-4 bg-deep px-6 pt-5 pb-safe sideways:static sideways:w-2/5 sideways:justify-center sideways:pr-safe">
         <div role="status" className="mx-auto w-full max-w-xl text-center">
           {scanning ? (
-            <p className="text-3xl leading-tight font-bold text-balance">{instruction}</p>
+            <>
+              <p className="text-3xl leading-tight font-bold text-balance">{instruction}</p>
+              {buttonShown && <p className="mt-2 text-2xl leading-snug text-balance">{camera.readNowHint}</p>}
+            </>
           ) : (
             <>
               <p className="text-3xl leading-tight font-bold">{translating.title}</p>
@@ -220,20 +224,10 @@ export function CameraView({ messages, scanning, retry, onPhoto, onProblem }: Ca
             </>
           )}
         </div>
-        {scanning && ready && (offerButton || retry) && (
-          <div className="mx-auto w-full max-w-xl text-center">
-            <Button
-              size="large"
-              variant="highlight"
-              aria-describedby="read-now-hint"
-              onClick={() => void capture()}
-            >
-              {camera.readNow}
-            </Button>
-            <p id="read-now-hint" className="mt-2 text-2xl leading-snug text-balance">
-              {camera.readNowHint}
-            </p>
-          </div>
+        {buttonShown && (
+          <Button size="large" variant="highlight" className="mx-auto max-w-xl" onClick={() => void capture()}>
+            {camera.readNow}
+          </Button>
         )}
       </div>
     </section>
