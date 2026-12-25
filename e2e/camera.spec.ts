@@ -25,6 +25,32 @@ test("explains what to do when the camera is refused", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Tentar outra vez" })).toBeVisible();
 });
 
+test("uses the whole screen of an iPhone, and nothing moves when the button appears", async ({ page }) => {
+  const screen = { width: 393, height: 852 };
+  const clock = 59;
+  await page.setViewportSize(screen);
+  const devTools = await page.context().newCDPSession(page);
+  await devTools.send("Emulation.setSafeAreaInsetsOverride", { insets: { top: clock, bottom: 34, left: 0, right: 0 } });
+  await page.goto(PERSONAL_LINK);
+  const instruction = page.getByText("Aponte para o texto do livro");
+  await expect(instruction).toBeVisible();
+
+  const frame = page.locator(".reading-frame");
+  const framed = await frame.boundingBox();
+  const text = await instruction.boundingBox();
+  if (framed === null || text === null) throw new Error("The camera screen is not visible");
+  // iOS blurs what is under the clock and just below it.
+  expect(framed.y).toBeGreaterThan(clock + 24);
+  // No empty block under the instruction while there is no button.
+  expect(screen.height - (text.y + text.height)).toBeLessThan(40);
+
+  const hint = page.getByText("Só se o telemóvel não ler sozinho.");
+  await expect(hint).toBeInViewport({ ratio: 1, timeout: 8_000 });
+  expect(await frame.boundingBox()).toEqual(framed);
+  const button = await page.getByRole("button", { name: "Ler agora" }).boundingBox();
+  expect(button?.y).toBeGreaterThan(framed.y + framed.height);
+});
+
 /** Count how many times the camera is opened: each one can be a question on the screen. */
 async function countCameraOpenings(page: Page, { iPhone }: { iPhone: boolean }) {
   await page.addInitScript((isIPhone) => {

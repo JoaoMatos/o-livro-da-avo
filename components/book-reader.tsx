@@ -51,7 +51,7 @@ export function BookReader({ accessKey, messages }: BookReaderProps) {
   return (
     <main>
       {/* It stays open under the text: some phones ask for the camera again each time it is opened. */}
-      <div inert={covered}>
+      <div inert={covered} className={covered ? undefined : "deep-screen"}>
         <CameraView
           messages={messages}
           scanning={stage.name === "camera"}
@@ -100,17 +100,17 @@ function Result({ paragraphs, messages, onAnother }: ResultProps) {
         ref={articleRef}
         tabIndex={0}
         aria-label={messages.result.label}
-        className="min-h-0 flex-1 overflow-y-auto px-6 pt-safe outline-none"
+        className="min-h-0 flex-1 overflow-y-auto pt-safe pr-6 pl-safe outline-none"
       >
         <div className="mx-auto flex max-w-xl flex-col gap-6 py-8 text-[1.75rem] leading-[1.5]">
           {paragraphs.map((paragraph, index) => (
-            <p key={index} className="text-pretty hyphens-none">
+            <p key={index} className="text-pretty wrap-break-word hyphens-none">
               {paragraph}
             </p>
           ))}
         </div>
       </article>
-      <div className="border-t-2 px-6 pt-4 pb-safe sideways:flex sideways:w-60 sideways:items-center sideways:border-t-0 sideways:border-l-2">
+      <div className="border-t-2 px-6 pt-4 pb-safe sideways:flex sideways:w-2/5 sideways:items-center sideways:border-t-0 sideways:border-l-2 sideways:pr-safe">
         <Button size="large" className="mx-auto max-w-xl" onClick={onAnother}>
           {messages.result.another}
         </Button>

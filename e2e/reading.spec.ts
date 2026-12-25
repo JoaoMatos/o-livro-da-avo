@@ -38,7 +38,7 @@ test("works with the phone on its side", async ({ page }) => {
 test("asks to come closer when the photo cannot be read", async ({ page }) => {
   await page.route("**/api/translate", (route) => route.fulfill({ json: { paragraphs: [] } }));
   await page.goto(PERSONAL_LINK);
-  await expect(page.getByText("Não consegui ler. Aproxime um pouco mais do texto.")).toBeVisible();
+  await expect(page.getByText("Não consegui ler. Chegue mais perto.")).toBeVisible();
   await expect(page.getByRole("button", { name: "Ler agora" })).toBeVisible();
 });
 

@@ -79,13 +79,26 @@
   --highlight: oklch(0.87 0.17 91);
 }
 
-/* Keep clear of the notch and of the bar at the bottom of the screen. */
+/* Keep clear of the notch, the rounded corners and the bar at the bottom of the screen. */
 @utility pt-safe {
   padding-top: max(1.25rem, env(safe-area-inset-top));
 }
 
+/*
+ * On an iPhone the installed app can start shorter than the screen, by
+ * `100lvh - 100dvh` (see `html` below). The bar at the bottom is then outside
+ * the app, and leaving room for it again would only waste space.
+ */
 @utility pb-safe {
-  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom) - (100lvh - 100dvh));
+}
+
+@utility pl-safe {
+  padding-left: max(1.5rem, env(safe-area-inset-left));
+}
+
+@utility pr-safe {
+  padding-right: max(1.5rem, env(safe-area-inset-right));
 }
 
 @layer components {
@@ -117,7 +130,20 @@
   * {
     @apply border-border outline-ring/50;
   }
+  /*
+   * iOS starts an installed app shorter than the screen, by the height of the
+   * status bar, and leaves an empty strip at the bottom. A page as tall as the
+   * screen (`100vh`, not `100dvh`) makes it grow to the full screen. See
+   * https://bugs.webkit.org/show_bug.cgi?id=313800
+   */
+  html,
   body {
+    height: 100vh;
     @apply bg-background text-foreground;
+  }
+  /* Whatever iOS leaves uncovered has the colour of the camera screen. */
+  html:has(.deep-screen),
+  html:has(.deep-screen) body {
+    background-color: var(--deep);
   }
 }

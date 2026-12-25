@@ -61,6 +61,7 @@ Every change is judged by whether the reader could still use the app alone.
 - The photo and the texts are never stored or logged, and OpenAI is asked not to keep them (`store: false`). The database only holds how many translations each day had.
 - The detector exists so that a photo is sent only when there is text to read. It is tuned to refuse tiles, windows, paving and crowds, because the book is full of them; `tests/text-detector.test.ts` guards both sides.
 - An iPhone asks for the camera every time the app is started from the Home Screen, and no code can change that ([WebKit bug 327237](https://bugs.webkit.org/show_bug.cgi?id=327237)). It also asks when the camera is opened more than a minute after it was closed, so on an iPhone `useCamera()` never closes it while the app runs.
+- An installed app on an iPhone starts shorter than the screen and has its top blurred by iOS ([WebKit bug 313800](https://bugs.webkit.org/show_bug.cgi?id=313800)). Keep `height: 100vh` on `html` and `body`, put full screens in `fixed inset-0` with `pt-safe`/`pb-safe`, and keep pictures and text away from the clock. A desktop browser shows none of this: check with the safe areas of a phone, as `e2e/camera.spec.ts` does.
 - `ACCESS_KEY` has to stay in the `start_url` of the manifest: an iPhone does not share cookies or storage between Safari and the installed app.
 
 ## Rules that `pnpm check` enforces

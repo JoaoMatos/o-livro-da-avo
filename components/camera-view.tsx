@@ -183,8 +183,9 @@ export function CameraView({ messages, scanning, retry, onPhoto, onProblem }: Ca
   const instruction = !ready ? opening : holding ? camera.holding : retry ? camera.retry : camera.searching;
 
   return (
-    <section className="fixed inset-0 flex flex-col bg-deep text-white sideways:flex-row">
-      <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden px-6 pt-safe pb-5">
+    <section className="fixed inset-0 flex bg-deep pt-[env(safe-area-inset-top)] text-white">
+      {/* The top stays plain: iOS blurs whatever is under the clock. */}
+      <div className="relative min-w-0 flex-1 overflow-hidden">
         <video
           ref={videoRef}
           aria-label={camera.label}
@@ -193,20 +194,22 @@ export function CameraView({ messages, scanning, retry, onPhoto, onProblem }: Ca
           playsInline
           className="absolute inset-0 size-full object-cover"
         />
-        <div
-          ref={frameRef}
-          data-found={found}
-          className="reading-frame relative aspect-[1/1.2] max-h-full w-full max-w-md rounded-3xl sideways:h-full"
-        >
-          <span aria-hidden className="reading-frame-corner -top-2 -left-2 rounded-tl-4xl border-t-8 border-l-8" />
-          <span aria-hidden className="reading-frame-corner -top-2 -right-2 rounded-tr-4xl border-t-8 border-r-8" />
-          <span aria-hidden className="reading-frame-corner -bottom-2 -left-2 rounded-bl-4xl border-b-8 border-l-8" />
-          <span aria-hidden className="reading-frame-corner -right-2 -bottom-2 rounded-br-4xl border-r-8 border-b-8" />
+        {/* Leaves room for the panel at its tallest, so nothing moves when the button appears. */}
+        <div className="absolute inset-x-0 top-0 bottom-75 flex items-center justify-center py-8 pr-6 pl-safe sideways:bottom-0">
+          <div
+            ref={frameRef}
+            data-found={found}
+            className="reading-frame relative aspect-[1/1.2] max-h-full w-full max-w-md rounded-3xl sideways:h-full"
+          >
+            <span aria-hidden className="reading-frame-corner -top-2 -left-2 rounded-tl-4xl border-t-8 border-l-8" />
+            <span aria-hidden className="reading-frame-corner -top-2 -right-2 rounded-tr-4xl border-t-8 border-r-8" />
+            <span aria-hidden className="reading-frame-corner -bottom-2 -left-2 rounded-bl-4xl border-b-8 border-l-8" />
+            <span aria-hidden className="reading-frame-corner -right-2 -bottom-2 rounded-br-4xl border-r-8 border-b-8" />
+          </div>
         </div>
       </div>
 
-      {/* The height is fixed, so nothing moves under the finger when the button appears. */}
-      <div className="flex min-h-75 flex-col justify-between gap-4 bg-deep px-6 pt-5 pb-safe sideways:w-2/5 sideways:justify-center">
+      <div className="absolute inset-x-0 bottom-0 flex flex-col gap-4 bg-deep px-6 pt-5 pb-safe sideways:static sideways:w-2/5 sideways:justify-center sideways:pr-safe">
         <div role="status" className="mx-auto w-full max-w-xl text-center">
           {scanning ? (
             <p className="text-3xl leading-tight font-bold text-balance">{instruction}</p>
