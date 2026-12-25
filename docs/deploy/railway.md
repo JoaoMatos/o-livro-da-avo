@@ -36,7 +36,7 @@ Railway's older configuration files, `railway.json` and `railway.toml`, are depr
 
 ## Each release
 
-Run `railway up --service livro-da-avo` from a Git checkout or from a copy of the folder without `.env.local`. Outside a Git repository it has not been checked that the CLI leaves that file out, and it holds secrets.
+Run `railway up --service livro-da-avo` from a Git checkout or from a copy of the folder without `.env.local`. A clean copy of the last commit: `git archive HEAD | tar -x -C <empty folder>`.
 
 Railway builds the image, runs `pnpm db:migrate` from it, starts the new version and switches traffic once `/api/ready` answers `200`. Keep migrations compatible with the previous version of the code, as [README.md](README.md#release) explains.
 

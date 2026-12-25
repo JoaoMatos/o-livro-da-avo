@@ -33,6 +33,10 @@ RUN pnpm install --frozen-lockfile --prod
 FROM base AS runtime
 ENV NODE_ENV=production
 ENV PORT=3000
+# The packages are installed above and are read-only here. Without this, pnpm
+# compares file dates before each script, and in a fresh Git checkout it wants
+# to install them again, so `pnpm db:migrate` fails.
+ENV pnpm_config_verify_deps_before_run=false
 COPY --from=runtime-dependencies /app/node_modules ./node_modules
 # The source stays in the image: `scripts/` and `drizzle/` are what
 # `pnpm db:migrate` runs, and Node.js runs those TypeScript files directly.
